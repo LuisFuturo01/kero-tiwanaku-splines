@@ -1,0 +1,152 @@
+[
+ {
+  "parte": 1,
+  "escena": "titulo",
+  "texto": "Reconstrucción digital de un kero Tiwanaku con splines cúbicos: del fragmento roto a la pieza completa.",
+  "voz": "Reconstrucción digital de un kero Tiwanaku con splines cúbicos: del fragmento roto a la pieza completa."
+ },
+ {
+  "parte": 1,
+  "escena": "ficha",
+  "texto": "El kero es un vaso ceremonial de cerámica de la cultura Tiwanaku, con boca ancha, cintura estrecha y decoración geométrica.",
+  "voz": "El kero es un vaso ceremonial de cerámica de la cultura Tiwanaku, con boca ancha, cintura estrecha y decoración geométrica."
+ },
+ {
+  "parte": 1,
+  "escena": "zona",
+  "texto": "Nuestra pieza llegó en dos fragmentos: falta toda la cintura, entre los 4 y los 9 cm de altura.",
+  "voz": "Nuestra pieza llegó en dos fragmentos: falta toda la cintura, entre los 4 y los 9 centímetros de altura."
+ },
+ {
+  "parte": 1,
+  "escena": "justifica",
+  "texto": "Elegimos esa zona porque el hueco está limitado por dos bordes astillados, llenos de picos y valles, y por los costados del vaso.",
+  "voz": "Elegimos esa zona porque el hueco está limitado por dos bordes astillados, llenos de picos y valles, y por los costados del vaso."
+ },
+ {
+  "parte": 2,
+  "escena": "foto",
+  "texto": "Partimos de la fotografía original, calibrada con la altura real de 13 cm.",
+  "voz": "Partimos de la fotografía original, calibrada con la altura real de trece centímetros."
+ },
+ {
+  "parte": 2,
+  "escena": "barrido",
+  "texto": "OpenCV separa la pieza del fondo y, columna por columna, encuentra dónde termina el fragmento de arriba y dónde empieza el de abajo.",
+  "voz": "OpenCV separa la pieza del fondo y, columna por columna, encuentra dónde termina el fragmento de arriba y dónde empieza el de abajo."
+ },
+ {
+  "parte": 2,
+  "escena": "puntos",
+  "texto": "En cada borde roto tomamos 15 puntos de control, en los picos y valles de las astillas; los costados usan 12 puntos del perfil.",
+  "voz": "En cada borde roto tomamos 15 puntos de control, en los picos y valles de las astillas; los costados usan 12 puntos del perfil."
+ },
+ {
+  "parte": 2,
+  "escena": "tabla",
+  "texto": "Cada punto es Pᵢ = (xᵢ, zᵢ): x es la distancia horizontal al eje y z es la altura, en cm.",
+  "voz": "Cada punto es P sub i, igual a equis, zeta: equis es la distancia horizontal al eje, y zeta es la altura, en centímetros."
+ },
+ {
+  "parte": 3,
+  "escena": "explicito",
+  "texto": "Cada borde es una función z(x) con x creciente: usamos el spline cúbico explícito, un polinomio de grado tres por tramo.",
+  "voz": "Cada borde es una función zeta de equis, con equis estrictamente creciente: usamos el spline cúbico explícito, un polinomio de grado tres por tramo."
+ },
+ {
+  "parte": 3,
+  "escena": "continuidad",
+  "texto": "En cada nodo interior exigimos igual posición, igual pendiente e igual curvatura: continuidad C⁰, C¹ y C².",
+  "voz": "En cada nodo interior exigimos igual posición, igual pendiente e igual curvatura: continuidad ce cero, ce uno y ce dos."
+ },
+ {
+  "parte": 3,
+  "escena": "sistema",
+  "texto": "Con extremos naturales, S'' = 0, todo se reduce a un sistema tridiagonal de 15 ecuaciones para los coeficientes cᵢ.",
+  "voz": "Con extremos naturales, de segunda derivada cero, todo se reduce a un sistema tridiagonal de 15 ecuaciones para los coeficientes ce."
+ },
+ {
+  "parte": 4,
+  "escena": "paso12",
+  "texto": "Paso 1: la pieza original. Paso 2: la zona seleccionada, el hueco entre los dos bordes de fractura.",
+  "voz": "Paso uno: la pieza original. Paso dos: la zona seleccionada, el hueco entre los dos bordes de fractura."
+ },
+ {
+  "parte": 4,
+  "escena": "paso3",
+  "texto": "Paso 3: los puntos de control. Calculamos hᵢ, la distancia entre puntos vecinos, y αᵢ, el lado derecho del sistema.",
+  "voz": "Paso tres: los puntos de control. Calculamos hache sub i, la distancia entre puntos vecinos, y alfa sub i, el lado derecho del sistema."
+ },
+ {
+  "parte": 4,
+  "escena": "paso4",
+  "texto": "Paso 4: el algoritmo de Thomas resuelve el sistema; con cᵢ obtenemos bᵢ y dᵢ, y así nacen los primeros segmentos.",
+  "voz": "Paso cuatro: el algoritmo de Thomas resuelve el sistema; con ce obtenemos be y de, y así nacen los primeros segmentos."
+ },
+ {
+  "parte": 4,
+  "escena": "paso5",
+  "texto": "Paso 5: los 14 segmentos de cada borde, unidos a los costados del perfil, cierran la curva y delimitan toda la zona faltante.",
+  "voz": "Paso cinco: los 14 segmentos de cada borde, unidos a los costados del perfil, cierran la curva y delimitan toda la zona faltante."
+ },
+ {
+  "parte": 4,
+  "escena": "paso6",
+  "texto": "Paso 6, reconstrucción digital: en cada columna, otro spline cúbico interpola el color entre ambos fragmentos.",
+  "voz": "Paso seis, la reconstrucción digital: en cada columna, otro spline cúbico interpola el color entre el fragmento de arriba y el de abajo."
+ },
+ {
+  "parte": 4,
+  "escena": "capa",
+  "texto": "Así la capa reconstruida aparece de abajo hacia arriba, hasta cubrir todo el hueco.",
+  "voz": "Así la capa reconstruida aparece de abajo hacia arriba, hasta cubrir todo el hueco."
+ },
+ {
+  "parte": 5,
+  "escena": "astillas",
+  "texto": "Paso 7, el resultado final. En 3D vemos primero las astillas reales y los bordes calculados por los splines.",
+  "voz": "Paso siete, el resultado final. En tres dimensiones vemos primero las astillas reales y los bordes calculados por los splines."
+ },
+ {
+  "parte": 5,
+  "escena": "aparece",
+  "texto": "Luego aparece la capa reconstruida y el kero gira completo. Cada fotograma sale del modelo matemático, nada se dibuja a mano.",
+  "voz": "Luego aparece la capa reconstruida y el kero gira completo. Cada fotograma sale del modelo matemático, nada se dibuja a mano."
+ },
+ {
+  "parte": 5,
+  "escena": "lado",
+  "texto": "Comparación lado a lado: antes, dos fragmentos; después, la pieza completa.",
+  "voz": "Comparación lado a lado: antes, dos fragmentos; después, la pieza completa."
+ },
+ {
+  "parte": 5,
+  "escena": "metricas",
+  "texto": "La zona delimitada coincide en un 96 % con el hueco real, y la cintura reconstruida difiere solo 0,3 mm.",
+  "voz": "La zona delimitada coincide en un 96 por ciento con el hueco real, y la cintura reconstruida difiere solo 0,3 milímetros."
+ },
+ {
+  "parte": 6,
+  "escena": "c1",
+  "texto": "Conclusión: reconstruimos la cintura del kero siguiendo cada astilla de los bordes rotos.",
+  "voz": "Conclusión: reconstruimos la cintura del kero siguiendo cada astilla de los bordes rotos."
+ },
+ {
+  "parte": 6,
+  "escena": "c2",
+  "texto": "Los splines cúbicos describen curvas irregulares con pocos puntos y un cálculo rápido y estable.",
+  "voz": "Los splines cúbicos describen curvas irregulares con pocos puntos y un cálculo rápido y estable."
+ },
+ {
+  "parte": 6,
+  "escena": "c3",
+  "texto": "Limitación: el dibujo pintado de la zona perdida no se puede conocer; reconstruimos la forma y el color base.",
+  "voz": "Limitación: el dibujo pintado de la zona perdida no se puede conocer; reconstruimos la forma y el color base."
+ },
+ {
+  "parte": 6,
+  "escena": "c4",
+  "texto": "Aplicación futura: imprimir en 3D las partes faltantes y documentar digitalmente las piezas del museo.",
+  "voz": "Aplicación futura: imprimir en tres dé las partes faltantes y documentar digitalmente las piezas del museo."
+ }
+]

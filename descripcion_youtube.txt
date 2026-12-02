@@ -1,0 +1,33 @@
+TÍTULO SUGERIDO
+Reconstrucción digital de un kero Tiwanaku mediante splines cúbicos
+
+DESCRIPCIÓN (pegar en YouTube)
+Reconstrucción digital animada de la zona faltante de un kero (vaso ceremonial) Tiwanaku
+roto en dos fragmentos, mediante interpolación con splines cúbicos explícitos.
+
+Secuencia: Pieza arqueológica → Puntos de control → Spline cúbico → Reconstrucción → Animación
+
+Capítulos
+0:00 Parte 1 · Presentación de la pieza
+0:25 Parte 2 · Obtención de los puntos
+0:50 Parte 3 · Explicación del spline cúbico (algoritmo)
+1:15 Parte 4 · Reconstrucción paso a paso
+2:00 Parte 5 · Animación final
+2:35 Parte 6 · Conclusión
+
+Datos del modelo
+- Zona faltante: la cintura del kero, limitada por dos bordes de fractura astillados y por los costados del vaso
+- Bordes de fractura: 15 puntos de control cada uno (picos y valles de las astillas), Pi = (xi, zi),
+  x = distancia horizontal al eje (cm), z = altura (cm); spline explícito z = F(x) de 14 tramos
+- Costados: spline del perfil r(z) con 12 puntos y su simétrico
+- Si(x) = ai + bi(x − xi) + ci(x − xi)² + di(x − xi)³, continuidad C0, C1 y C2, extremos naturales S''(x0) = S''(xn) = 0
+- Coeficientes: sistema tridiagonal resuelto con el algoritmo de Thomas
+- Capa reconstruida: spline cúbico del color en cada columna, entre el fragmento superior y el inferior
+- Zona delimitada: 26.1 cm², coincide en 95.9 % con el hueco real; radio de la cintura 3.27 cm frente a 3.30 cm (0.3 mm)
+- Herramientas: Python, OpenCV, SciPy (CubicSpline), Matplotlib
+- Narración: voz neural es-BO-SofiaNeural (Microsoft Edge TTS)
+
+REGISTRO DEL ESTUDIANTE
+Estudiante:
+Título del trabajo: Reconstrucción digital de un kero Tiwanaku mediante splines cúbicos
+Enlace de YouTube:

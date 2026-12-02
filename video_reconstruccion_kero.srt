@@ -1,0 +1,132 @@
+1
+00:00:00,300 --> 00:00:05,493
+Reconstrucción digital de un kero Tiwanaku con splines
+cúbicos: del fragmento roto a la pieza completa.
+
+2
+00:00:05,982 --> 00:00:12,049
+El kero es un vaso ceremonial de cerámica de la cultura
+Tiwanaku, con boca ancha, cintura estrecha y decoración
+geométrica.
+
+3
+00:00:12,537 --> 00:00:18,138
+Nuestra pieza llegó en dos fragmentos: falta toda la
+cintura, entre los 4 y los 9 cm de altura.
+
+4
+00:00:18,627 --> 00:00:24,811
+Elegimos esa zona porque el hueco está limitado por dos
+bordes astillados, llenos de picos y valles, y por los
+costados del vaso.
+
+5
+00:00:25,300 --> 00:00:29,624
+Partimos de la fotografía original, calibrada con la altura
+real de 13 cm.
+
+6
+00:00:29,973 --> 00:00:36,366
+OpenCV separa la pieza del fondo y, columna por columna,
+encuentra dónde termina el fragmento de arriba y dónde
+empieza el de abajo.
+
+7
+00:00:36,715 --> 00:00:43,046
+En cada borde roto tomamos 15 puntos de control, en los
+picos y valles de las astillas; los costados usan 12 puntos
+del perfil.
+
+8
+00:00:43,394 --> 00:00:49,951
+Cada punto es Pᵢ = (xᵢ, zᵢ): x es la distancia horizontal al
+eje y z es la altura, en cm.
+
+9
+00:00:50,300 --> 00:00:57,882
+Cada borde es una función z(x) con x creciente: usamos el
+spline cúbico explícito, un polinomio de grado tres por
+tramo.
+
+10
+00:00:59,025 --> 00:01:06,222
+En cada nodo interior exigimos igual posición, igual
+pendiente e igual curvatura: continuidad C⁰, C¹ y C².
+
+11
+00:01:07,364 --> 00:01:14,158
+Con extremos naturales, S'' = 0, todo se reduce a un sistema
+tridiagonal de 15 ecuaciones para los coeficientes cᵢ.
+
+12
+00:01:15,300 --> 00:01:21,887
+Paso 1: la pieza original. Paso 2: la zona seleccionada, el
+hueco entre los dos bordes de fractura.
+
+13
+00:01:23,033 --> 00:01:30,783
+Paso 3: los puntos de control. Calculamos hᵢ, la distancia
+entre puntos vecinos, y αᵢ, el lado derecho del sistema.
+
+14
+00:01:31,929 --> 00:01:38,256
+Paso 4: el algoritmo de Thomas resuelve el sistema; con cᵢ
+obtenemos bᵢ y dᵢ, y así nacen los primeros segmentos.
+
+15
+00:01:39,402 --> 00:01:46,166
+Paso 5: los 14 segmentos de cada borde, unidos a los
+costados del perfil, cierran la curva y delimitan toda la
+zona faltante.
+
+16
+00:01:47,312 --> 00:01:53,897
+Paso 6, reconstrucción digital: en cada columna, otro spline
+cúbico interpola el color entre ambos fragmentos.
+
+17
+00:01:55,043 --> 00:01:59,154
+Así la capa reconstruida aparece de abajo hacia arriba,
+hasta cubrir todo el hueco.
+
+18
+00:02:00,300 --> 00:02:07,034
+Paso 7, el resultado final. En 3D vemos primero las astillas
+reales y los bordes calculados por los splines.
+
+19
+00:02:09,422 --> 00:02:16,542
+Luego aparece la capa reconstruida y el kero gira completo.
+Cada fotograma sale del modelo matemático, nada se dibuja a
+mano.
+
+20
+00:02:18,930 --> 00:02:23,666
+Comparación lado a lado: antes, dos fragmentos; después, la
+pieza completa.
+
+21
+00:02:26,054 --> 00:02:32,912
+La zona delimitada coincide en un 96 % con el hueco real, y
+la cintura reconstruida difiere solo 0,3 mm.
+
+22
+00:02:35,300 --> 00:02:39,699
+Conclusión: reconstruimos la cintura del kero siguiendo cada
+astilla de los bordes rotos.
+
+23
+00:02:40,544 --> 00:02:45,111
+Los splines cúbicos describen curvas irregulares con pocos
+puntos y un cálculo rápido y estable.
+
+24
+00:02:45,956 --> 00:02:51,628
+Limitación: el dibujo pintado de la zona perdida no se puede
+conocer; reconstruimos la forma y el color base.
+
+25
+00:02:52,473 --> 00:02:57,455
+Aplicación futura: imprimir en 3D las partes faltantes y
+documentar digitalmente las piezas del museo.
+
